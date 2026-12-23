@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUW Supermarket — Colorful Online Supermarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Promo Banner -->
+  <div class="promo-bar">
+    🎉 Free Delivery on orders over <strong>Rs. 3,000</strong>! Use code <strong>FRESH10</strong> for 10% OFF!
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-icon">🛒</span>
+        <div>
+          <h1 class="brand-name">IUW Supermarket</h1>
+          <p class="brand-tag">Smart Supermarket</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="search-input" placeholder="🔍 Search fruits, milk, bread, snacks..." />
+      </div>
+
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="cart-btn">
+          <span>🛍️ Cart</span>
+          <span id="cart-badge" class="badge">0</span>
+          <span id="nav-total" class="nav-total">Rs. 0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-pill">✨ Fresh &amp; Organic Daily</span>
+      <h2>Shop Smarter, Live <span class="gradient-text">Brighter!</span></h2>
+      <p>Pick your favorite groceries, filter by category or price, and watch your bill calculate live.</p>
+      <a href="#shop-section" class="btn-hero">Start Shopping ↓</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="float-card c1">🍓 Fresh Berries</div>
+      <div class="float-card c2">🥑 Organic Avocados</div>
+      <div class="float-card c3">🥐 Warm Croissants</div>
+    </div>
+  </section>
+
+  <!-- Main Shop Section -->
+  <main id="shop-section" class="shop-container">
+    <!-- Filters Bar -->
+    <aside class="filters-panel">
+      <div class="filter-block">
+        <h3>📂 Categories</h3>
+        <div id="category-list" class="category-list">
+          <button class="cat-btn active" data-cat="All">🌟 All Items</button>
+          <button class="cat-btn" data-cat="Fruits & Veg">🍎 Fruits &amp; Veg</button>
+          <button class="cat-btn" data-cat="Dairy & Eggs">🥛 Dairy &amp; Eggs</button>
+          <button class="cat-btn" data-cat="Bakery">🥐 Bakery</button>
+          <button class="cat-btn" data-cat="Beverages">🧃 Beverages</button>
+          <button class="cat-btn" data-cat="Snacks">🍿 Snacks</button>
+          <button class="cat-btn" data-cat="Household">🧹 Household</button>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>💰 Max Price Filter</h3>
+        <div class="price-display">
+          <span>Up to:</span>
+          <strong id="price-value">Rs. 2,500</strong>
+        </div>
+        <input type="range" id="price-slider" min="100" max="2500" step="50" value="2500" />
+        <div class="price-ticks">
+          <span>Rs. 100</span>
+          <span>Rs. 2,500</span>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>🔃 Sort By</h3>
+        <select id="sort-select" class="sort-select">
+          <option value="default">Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="products-area">
+      <div class="products-header">
+        <h2 id="active-cat-title">🌟 All Items</h2>
+        <span id="item-count" class="item-count">0 products</span>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+      <div style="text-align:center;margin-top:24px;">
+        <button id="load-more-btn" class="btn-hero hidden">Load More Products ↓</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-overlay" class="cart-overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>🛍️ Your Basket</h2>
+      <button id="close-cart-btn" class="close-btn">✕</button>
+    </div>
+
+    <!-- Free Delivery Progress -->
+    <div class="delivery-box">
+      <p id="delivery-msg">Add <strong>Rs. 3,000</strong> more for FREE delivery!</p>
+      <div class="progress-track">
+        <div id="delivery-bar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="customer-inputs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <input type="text" id="cust-name" placeholder="Customer Name" style="padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;font-family:inherit;font-size:0.85rem;" />
+        <input type="text" id="cust-id" placeholder="Customer ID (e.g. C-101)" style="padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;font-family:inherit;font-size:0.85rem;" />
+      </div>
+      <div class="promo-input-row">
+        <input type="number" id="custom-discount-pct" min="0" max="100" placeholder="Discount % (e.g. 10)" />
+        <button id="apply-promo-btn" class="btn-apply">Apply %</button>
+      </div>
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">Rs. 0</span>
+      </div>
+      <div class="summary-line discount-line hidden" id="discount-row">
+        <span>Discount (10%)</span>
+        <span id="cart-discount">- Rs. 0</span>
+      </div>
+      <div class="summary-line">
+        <span>Delivery</span>
+        <span id="cart-delivery">Rs. 250</span>
+      </div>
+      <div class="summary-total">
+        <span>Total Bill</span>
+        <span id="cart-total">Rs. 0</span>
+      </div>
+      <button id="checkout-btn" class="btn-checkout">✅ Checkout &amp; Print Receipt</button>
+    </div>
+  </aside>
+
+  <!-- Receipt Modal -->
+  <div id="receipt-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="receipt-icon">🎉</div>
+      <h2>Order Confirmed!</h2>
+      <p class="receipt-sub">Thank you for shopping with IUW Supermarket</p>
+      <div id="receipt-details" class="receipt-details"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="print-bill-btn" class="btn-hero" style="background:linear-gradient(135deg,#f97316,#ec4899);">🖨️ Print Bill</button>
+        <button id="close-receipt-btn" class="btn-hero">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
